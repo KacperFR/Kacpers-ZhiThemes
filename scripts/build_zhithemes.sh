@@ -55,7 +55,7 @@ cd "${SRC}"
 if [[ ! -f "${BUILD_SUBDIR}/build.ninja" ]]; then
   BUILD_DIR="${SRC}/${BUILD_SUBDIR}" ./scripts/build.sh --release --configure-only --skip-dependency-sync
   if [[ "${DIAG}" -eq 1 ]]; then
-    "${PS5_PAYLOAD_SDK}/bin/prospero-cmake" -B "${SRC}/${BUILD_SUBDIR}" "${CMAKE_EXTRA[@]}"
+    "${PS5_PAYLOAD_SDK}/bin/prospero-cmake" -S "${SRC}/source" -B "${SRC}/${BUILD_SUBDIR}" "${CMAKE_EXTRA[@]}"
   fi
 fi
 cmake --build "${BUILD_SUBDIR}" --target zhithemes
